@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+              background:#0F172A;
+        }
+        
+        .navbar {
+             background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color:  #22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+               .logout-btn:hover{
+        background:  #22C55E;
+        color:white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+            color:white;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .profile-header {
+            background:  #22C55E;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .profile-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-email {
+            opacity: 0.9;
+        }
+        
+        .profile-details {
+            padding: 2rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            width: 150px;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #333;
+        }
+        
+        .edit-btn {
+            background: #22C55E;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        .edit-form {
+            display: none;
+            padding: 2rem;
+            background: #f8f9fa;
+        }
+        
+        .edit-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color:  #22C55E;
+        }
+        
+        .save-btn {
+            background:  #22C55E;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+        }
+        
+        .cancel-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 0.7rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">AllocX - Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>My Profile</h1>
+        </div>
+        
+        <!-- Back Button -->
+        <button onclick="goBack()" class="back-btn">← Back</button>
+        
+        <div class="profile-card" th:if="${student != null}">
+            <div class="profile-header">
+                <div class="profile-icon">👤</div>
+                <div class="profile-name" th:text="${student.fullName}">Alice Johnson</div>
+                <div class="profile-email" th:text="${student.email}">alice@email.com</div>
+            </div>
+            
+            <div class="profile-details" id="viewMode">
+                <div class="detail-row">
+                    <div class="detail-label">First Name</div>
+                    <div class="detail-value" th:text="${student.fname}">Alice</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Last Name</div>
+                    <div class="detail-value" th:text="${student.lname}">Johnson</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Mobile Number</div>
+                    <div class="detail-value" th:text="${student.mobNo}">9876543210</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Department</div>
+                    <div class="detail-value" th:text="${student.dept}">Computer Science</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Year of Study</div>
+                    <div class="detail-value" th:text="${student.yearOfStudy}">2nd Year</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Room Number</div>
+                    <div class="detail-value" th:text="${student.room?.roomNumber}">A101</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Mess</div>
+                    <div class="detail-value" th:text="${student.mess?.messName}">Main Mess</div>
+                </div>
+                
+                <button class="edit-btn" onclick="showEditForm()">Edit Profile</button>
+            </div>
+            
+            <div class="edit-form" id="editMode">
+                <form action="/student/profile/update" method="post">
+                    <div class="form-group">
+                        <label>First Name</label>
+                        <input type="text" name="fname" th:value="${student.fname}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name</label>
+                        <input type="text" name="lname" th:value="${student.lname}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="text" name="mobNo" th:value="${student.mobNo}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" name="dept" th:value="${student.dept}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Year of Study</label>
+                        <input type="text" name="yearOfStudy" th:value="${student.yearOfStudy}" required>
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Save Changes</button>
+                    <button type="button" class="cancel-btn" onclick="hideEditForm()">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showEditForm() {
+            document.getElementById('viewMode').style.display = 'none';
+            document.getElementById('editMode').style.display = 'block';
+        }
+        
+        function hideEditForm() {
+            document.getElementById('viewMode').style.display = 'block';
+            document.getElementById('editMode').style.display = 'none';
+        }
+    </script>
+    
+    <!-- Back Button Script -->
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+    
+</body>
+</html>

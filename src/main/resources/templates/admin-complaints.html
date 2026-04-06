@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Complaints Dashboard</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+}
+
+/* NAVBAR */
+.top-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.back-btn {
+    background: #22C55E;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* FILTER */
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab {
+    background: #1f2937;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #22C55E;
+}
+
+#searchBox {
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* GRID */
+.container {
+    width: 95%;
+    margin: auto;
+    padding: 10px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+}
+
+/* CARD */
+.card {
+    background: #1f2937;
+    padding: 12px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ROW */
+.row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.name {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.msg {
+    font-size: 11px;
+    color: #cbd5f5;
+}
+
+.meta {
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+/* STATUS */
+.status {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    max-height:40px;
+}
+
+.open { background: #facc15; color: black; }
+.replied { background: #22c55e; }
+.resolved { background: #3b82f6; }
+
+/* REPLY */
+.reply {
+    font-size: 11px;
+    padding: 6px;
+    background: rgba(34,197,94,0.1);
+    border-left: 3px solid #22c55e;
+    border-radius: 5px;
+}
+
+/* FORM */
+form {
+    display: flex;
+    gap: 5px;
+}
+
+input {
+    flex: 1;
+    padding: 5px;
+    font-size: 11px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 5px 8px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.reply-btn {
+    background: #22c55e;
+    color: white;
+}
+
+.resolve-btn {
+    background: #f59e0b;
+}
+
+/* DISABLE STYLE */
+.disabled-btn {
+    background: gray !important;
+    cursor: not-allowed;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="top-navbar">
+    <a href="/admin/dashboard" class="back-btn">← Dashboard</a>
+    <h2 class="title">📋 Complaints Dashboard</h2>
+    <div></div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-bar">
+
+    <div class="tabs">
+        <button class="tab active" onclick="filterStatus('ALL', this)">All</button>
+        <button class="tab" onclick="filterStatus('OPEN', this)">Open</button>
+        <button class="tab" onclick="filterStatus('REPLIED', this)">Replied</button>
+        <button class="tab" onclick="filterStatus('RESOLVED', this)">Resolved</button>
+    </div>
+
+    <input type="text" id="searchBox" placeholder="Search..."
+           onkeyup="searchCards()">
+
+</div>
+
+<!-- GRID -->
+<div class="container">
+
+    <div th:each="c : ${complaints}" 
+         class="card"
+         th:attr="data-status=${c.status}, data-name=${c.student.fname + ' ' + c.student.lname}">
+
+        <div class="row">
+            <div>
+                <div class="name"
+                     th:text="${c.student.fname + ' ' + c.student.lname}"></div>
+
+                <div class="msg" th:text="${c.message}"></div>
+
+                <div class="meta"
+                     th:text="${#temporals.format(c.createdAt, 'dd-MM HH:mm')}"></div>
+            </div>
+
+            <span class="status"
+                  th:classappend="${c.status == 'OPEN'} ? ' open' :
+                                  (${c.status == 'REPLIED'} ? ' replied' : ' resolved')"
+                  th:text="${c.status}">
+            </span>
+        </div>
+
+        <!-- ADMIN REPLY -->
+        <div th:if="${c.adminReply != null}" class="reply">
+            💬 <span th:text="${c.adminReply}"></span>
+        </div>
+
+        <!-- REPLY FORM (BLOCK IF RESOLVED) -->
+        <form action="/admin/complaints/reply" method="post"
+              th:if="${c.status != 'RESOLVED'}">
+
+            <input type="hidden" name="id" th:value="${c.complaintId}">
+            <input type="text" name="reply" placeholder="Reply..." required>
+            <button class="reply-btn">Reply</button>
+
+        </form>
+
+        <div th:if="${c.status == 'RESOLVED'}" style="font-size:11px; color:#f87171;">
+            🚫 Resolved - Reply Disabled
+        </div>
+
+        <!-- RESOLVE BUTTON -->
+        <form action="/admin/complaints/resolve" method="post"
+              th:if="${c.status != 'RESOLVED'}">
+
+            <input type="hidden" name="id" th:value="${c.complaintId}">
+            <button class="resolve-btn">Resolve</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function filterStatus(status, btn) {
+
+    let cards = document.querySelectorAll(".card");
+    let tabs = document.querySelectorAll(".tab");
+
+    tabs.forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+
+    cards.forEach(card => {
+        let s = card.getAttribute("data-status");
+        card.style.display = (status === "ALL" || s === status) ? "block" : "none";
+    });
+}
+
+function searchCards() {
+
+    let input = document.getElementById("searchBox").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let name = card.getAttribute("data-name").toLowerCase();
+        card.style.display = name.includes(input) ? "block" : "none";
+    });
+}
+
+</script>
+
+</body>
+</html>

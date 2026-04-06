@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Duty Leave</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0F172A, #1E293B);
+            color: white;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60px auto;
+            background: #1E293B;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            color: #22C55E;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .msg {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .success {
+            background: #14532D;
+            color: #22C55E;
+        }
+
+        .error {
+            background: #7F1D1D;
+            color: #F87171;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            height: 90px;
+            background: #0F172A;
+            color: white;
+            margin-top: 5px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            background: #22C55E;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #16A34A;
+        }
+
+        label {
+            font-size: 14px;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/student/dashboard" class="back">← Back to Dashboard</a>
+
+    <h2>📄 Apply Duty Leave</h2>
+
+    <!-- Success -->
+    <div th:if="${successMessage}" class="msg success">
+        <span th:text="${successMessage}"></span>
+    </div>
+
+    <!-- Error -->
+    <div th:if="${errorMessage}" class="msg error">
+        <span th:text="${errorMessage}"></span>
+    </div>
+
+    <form th:action="@{/student/dutyleave/submit}" method="post" enctype="multipart/form-data">
+
+        <label>Reason</label>
+        <textarea name="reason" placeholder="Enter your reason..." required></textarea>
+
+        <label>Upload Proof</label>
+        <input type="file" name="file" required>
+
+        <button type="submit">Submit Leave</button>
+
+    </form>
+    
+    <hr style="margin:20px 0; border-color:rgba(255,255,255,0.1);">
+
+<h3>📋 My Duty Leaves</h3>
+
+<div th:if="${#lists.isEmpty(leaves)}">
+    <p style="font-size:14px; opacity:0.7;">No duty leave submitted yet.</p>
+</div>
+
+<div th:each="l : ${leaves}" 
+     style="background:#0F172A; padding:15px; margin-top:10px; border-radius:10px;">
+
+    <p><b>Reason:</b> <span th:text="${l.reason}"></span></p>
+
+    <p>
+        <a th:href="@{'/uploads/' + ${l.fileName}}" target="_blank"
+   style="color:#38BDF8; text-decoration:none;">
+   📎 View Document
+</a>
+    </p>
+
+    <p>
+        <b>Status:</b> 
+        <span th:style="${l.status == 'APPROVED'} ? 'color:#22C55E; font-weight:bold;' :
+                 (${l.status == 'REJECTED'} ? 'color:#EF4444; font-weight:bold;' :
+                 'color:#FACC15; font-weight:bold;')"
+      th:text="${l.status}">
+</span>
+    </p>
+
+    <p style="font-size:12px; opacity:0.6;"
+       th:text="${#temporals.format(l.createdAt, 'dd-MM-yyyy HH:mm')}"></p>
+
+</div>
+
+</div>
+
+</body>
+</html>

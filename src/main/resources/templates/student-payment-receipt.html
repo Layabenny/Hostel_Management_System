@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Receipt - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+             background:#0F172A;
+        }
+        
+        .navbar {
+             background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-back {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .btn-print {
+            background: #48c6ef;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            margin-left: 1rem;
+        }
+        
+        .receipt-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .receipt-header {
+            background: linear-gradient(135deg, #48c6ef 0%, #6f86d6 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 4px solid #fff;
+        }
+        
+        .receipt-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .receipt-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .receipt-body {
+            padding: 2rem;
+        }
+        
+        .receipt-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px dashed #e0e0e0;
+        }
+        
+        .receipt-id {
+            font-size: 1.2rem;
+            color: #333;
+        }
+        
+        .receipt-date {
+            color: #666;
+        }
+        
+        .student-details {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .detail-label {
+            width: 150px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .detail-value {
+            flex: 1;
+            color: #333;
+        }
+        
+        .payment-details {
+            margin-bottom: 2rem;
+        }
+        
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .payment-table th {
+            background: #48c6ef;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .payment-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .payment-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .amount {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .total-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .total-box {
+            width: 300px;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .total-row.final {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #48c6ef;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .receipt-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px dashed #e0e0e0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .signature {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 1rem;
+        }
+        
+        .signature-line {
+            width: 200px;
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+        }
+        
+        @media print {
+            .navbar, .header, .btn-back, .btn-print {
+                display: none;
+            }
+            
+            .receipt-card {
+                box-shadow: none;
+                border: 1px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Payment Receipt</h1>
+            <div>
+                <a href="/student/payments" class="btn-back">← Back to Payments</a>
+                <button onclick="window.print()" class="btn-print">🖨️ Print Receipt</button>
+            </div>
+        </div>
+        
+        <div class="receipt-card" th:if="${payment != null}">
+            <div class="receipt-header">
+                <div class="receipt-title">🏠 Hostel Management System</div>
+                <div class="receipt-subtitle">Official Payment Receipt</div>
+            </div>
+            
+            <div class="receipt-body">
+                <div class="receipt-info">
+                    <span class="receipt-id">Receipt #<span th:text="${payment.paymentId}">0001</span></span>
+                    <span class="receipt-date" th:text="${payment.paymentDate}">January 15, 2024</span>
+                </div>
+                
+                <div class="student-details">
+                    <h3>Student Information</h3>
+                    <div class="detail-row">
+                        <span class="detail-label">Student Name:</span>
+                        <span class="detail-value" th:text="${payment.student.fullName}">Alice Johnson</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Student ID:</span>
+                        <span class="detail-value" th:text="${payment.student.studentId}">STU001</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Department:</span>
+                        <span class="detail-value" th:text="${payment.student.dept}">Computer Science</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Year:</span>
+                        <span class="detail-value" th:text="${payment.student.yearOfStudy}">2nd Year</span>
+                    </div>
+                </div>
+                
+                <div class="payment-details">
+                    <h3>Payment Details</h3>
+                    <table class="payment-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Amount (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td th:text="${payment.paymentType}">Hostel Fee</td>
+                                <td class="amount" th:text="'₹' + ${#numbers.formatDecimal(payment.amount, 0, 2)}">₹5,000.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="total-section">
+                    <div class="total-box">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span th:text="'₹' + ${#numbers.formatDecimal(payment.amount, 0, 2)}">₹5,000.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax:</span>
+                            <span>₹0.00</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total Amount:</span>
+                            <span th:text="'₹' + ${#numbers.formatDecimal(payment.amount, 0, 2)}">₹5,000.00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="signature">
+                    <div>
+                        <div class="signature-line"></div>
+                        <p style="margin-top: 0.5rem;">Student Signature</p>
+                    </div>
+                    <div>
+                        <div class="signature-line"></div>
+                        <p style="margin-top: 0.5rem;">Authorized Signature</p>
+                    </div>
+                </div>
+                
+                <div class="receipt-footer">
+                    <p>This is a computer generated receipt. No signature is required.</p>
+                    <p>For any queries, please contact the hostel administration.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${payment == null}">
+            <p>Payment not found.</p>
+        </div>
+    </div>
+</body>
+</html>

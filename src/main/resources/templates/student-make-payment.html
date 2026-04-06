@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Payment - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background:#0F172A;
+        }
+        
+        .navbar {
+            background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+             .logout-btn:hover{
+        background:  #22C55E;
+        color:white;
+        }
+        
+        
+        .container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+            color:white;
+        }
+        
+        .payment-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .payment-header {
+            background: linear-gradient(135deg, #4ADE80, #22C55E, #16A34A);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .payment-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .payment-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .payment-form {
+            padding: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #22C55E;
+        }
+        
+        .form-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        
+        .form-group input[type="number"]::-webkit-outer-spin-button,
+        .form-group input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .amount-input {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .student-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .student-info p {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-pay {
+            flex: 2;
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn-pay:hover {
+            background: #218838;
+        }
+        
+        .btn-cancel {
+            flex: 1;
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+        
+        .payment-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .payment-type-option {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-type-option:hover {
+            border-color: #48c6ef;
+        }
+        
+        .payment-type-option.selected {
+            background: #48c6ef;
+            color: white;
+            border-color: #48c6ef;
+        }
+        
+        .note {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #fff3cd;
+            border-radius: 5px;
+            color: #856404;
+            font-size: 0.9rem;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 0.7rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Make a Payment</h1>
+        </div>
+        
+        <!-- Back Button -->
+        <button onclick="goBack()" class="back-btn">← Back</button>
+        
+        <div class="payment-card">
+            <div class="payment-header">
+                <div class="payment-icon">💰</div>
+                <div class="payment-title">Payment Details</div>
+            </div>
+            
+            <div class="payment-form">
+               <!--  <div class="student-info" th:if="${student != null}">
+                    <p><span class="info-label">Student Name:</span> <span th:text="${student.fullName}">Alice Johnson</span></p>
+                    <p><span class="info-label">Student ID:</span> <span th:text="${student.studentId}">STU001</span></p>
+                    <p><span class="info-label">Department:</span> <span th:text="${student.dept}">Computer Science</span></p>
+                </div>
+                --> 
+                <form action="/student/payments/process" method="post">
+                    <div class="form-group">
+                        <label for="paymentType">Payment Type</label>
+                        <select name="paymentType" id="paymentType" onchange="setAmount()">
+    <option value="">-- Select Payment Type --</option>
+    <option value="Hostel Fee" th:attr="data-amount=${hostelFee}">Hostel Fee</option>
+    <option value="Mess Fee" th:attr="data-amount=${messFee}">Mess Fee</option>
+
+    <option value="Caution Deposit" th:attr="data-amount=${cautionDeposit}">
+    Caution Deposit
+</option>
+</select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" name="amount" id="amount" readonly required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentDate">Payment Date</label>
+                        <input type="date" id="paymentDate" name="paymentDate"
+       th:value="${today}"
+       th:attr="min=${today}, max=${today}"
+        required>
+       <!-- <input type="hidden" name="paymentDate" th:value="${today}">
+<p>Date: <span th:text="${today}"></span></p> -->
+                    </div>
+                    
+                    <div class="note">
+                        <strong>Note:</strong> This is a demo payment system. No actual money will be transferred.
+                        Your payment will be recorded in the system for demonstration purposes.
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="submit" class="btn-pay">Process Payment</button>
+                        <a href="/student/payments" class="btn-cancel">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Set today's date as default if not set
+        window.onload = function() {
+            var dateInput = document.getElementById('paymentDate');
+            if (!dateInput.value) {
+                var today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
+        };
+    </script>
+    
+    <script th:inline="javascript">
+function setAmount() {
+    const type = document.getElementById("paymentType").value;
+
+    let hostelFee = /*[[${hostelFee}]]*/ 0;
+    let messFee = /*[[${messFee}]]*/ 0;
+    let caution = /*[[${cautionDeposit}]]*/ 0;
+
+    let amount = 0;
+
+    if (type === "Hostel Fee") amount = hostelFee;
+    if (type === "Mess Fee") amount = messFee;
+    if (type === "Caution Deposit") amount = caution;
+
+    document.getElementById("amount").value = amount;
+}
+</script>
+    
+    <!-- Back Button Script -->
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

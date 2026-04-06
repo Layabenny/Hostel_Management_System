@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Payments - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0F172A;
+        }
+        
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: #22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        
+        .logout-btn:hover {
+            background: #22C55E;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .btn-make-payment {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-make-payment:hover {
+            background: #218838;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 0.7rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #16a34a;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .summary-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #22C55E;
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #22C55E;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .amount {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .btn-receipt {
+            background: #22C55E;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        
+        .btn-receipt:hover {
+            background: #28a745;
+        }
+        
+        .no-payments {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <!-- Page Header -->
+        <div class="header">
+            <h1>My Payment History</h1>
+            <a href="/student/payments/make" class="btn-make-payment">+ Make New Payment</a>
+        </div>
+
+        <!-- Back Button -->
+        <a href="/student/dashboard" class="back-btn">← Back</a>
+        
+        <!-- Payment Summary -->
+        <div class="summary-card">
+            <h3>Payment Summary</h3>
+            <div class="summary-stats">
+                <div class="stat-item">
+                    <div class="stat-label">Total Payments Made</div>
+                    <div class="stat-value" th:text="${payments != null ? payments.size() : 0}">5</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Total Amount Paid</div>
+                    <div class="stat-value" th:text="'₹' + ${#numbers.formatDecimal(totalPaid, 0, 2)}">₹25,000</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Last Payment</div>
+                    <div class="stat-value" th:text="${payments != null and payments.size() > 0 ? payments[0].paymentDate : 'No payments'}">2024-01-15</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Payment Table -->
+        <div th:if="${payments != null and payments.size() > 0}">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Receipt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="payment : ${payments}">
+                        <td>#<span th:text="${payment.paymentId}">1</span></td>
+                        <td th:text="${payment.paymentDate}">2024-01-15</td>
+                        <td class="amount" th:text="'₹' + ${#numbers.formatDecimal(payment.amount, 0, 2)}">₹5,000</td>
+                        <td th:text="${payment.paymentType}">Hostel Fee</td>
+                        <td>
+                            <span style="color: #28a745; font-weight: bold;" th:text="${payment.status}">PAID</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/student/payments/receipt/{id}(id=${payment.paymentId})}" class="btn-receipt">View Receipt</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- No Payments Message -->
+        <div th:if="${payments == null or payments.size() == 0}" class="no-payments">
+            <p>No payment records found.</p>
+            <p>Make your first payment using the "Make New Payment" button above.</p>
+        </div>
+    </div>
+
+</body>
+</html>

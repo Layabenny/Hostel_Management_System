@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+           background:#0F172A;
+        }
+        
+        .navbar {
+             background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color:  #22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+         .logout-btn:hover{
+        background:  #22C55E;
+        color:white;
+        }
+        
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 260px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 2rem 0;
+        }
+        
+        .sidebar-menu li {
+            padding: 1rem 2rem;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .sidebar-menu li:hover,
+        .sidebar-menu li.active {
+            background: #f0f0f0;
+            border-left-color:  #22C55E;
+        }
+        
+        .sidebar-menu a {
+            text-decoration: none;
+            color: #333;
+            display: block;
+            font-weight: 500;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background:  #22C55E;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .btn-view {
+            background:  #22C55E;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 3px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Admin Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Admin</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="/admin/dashboard">📊 Dashboard</a></li>
+                <li><a href="/admin/hostels">🏢 Hostels</a></li>
+                <li><a href="/admin/rooms">🛏️ Rooms</a></li>
+                <li class="active"><a href="/admin/students">👥 Students</a></li>
+                <li><a href="/admin/messes">🍽️ Mess</a></li>
+                <li><a href="/admin/furniture">🪑 Furniture</a></li>
+                <li><a href="/admin/visitors">👋 Visitors</a></li>
+                <li><a href="/admin/payments">💰 Payments</a></li>
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <h1>Student List</h1>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Room</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.studentId}">1</td>
+                        <td th:text="${student.fullName}">John Doe</td>
+                        <td th:text="${student.email}">john@email.com</td>
+                        <td th:text="${student.mobNo}">9876543210</td>
+                        <td th:text="${student.dept}">CS</td>
+                        <td th:text="${student.yearOfStudy}">2nd</td>
+                        <td th:text="${student.room?.roomNumber}">A101</td>
+                        <td>
+                            <a th:href="@{/admin/students/view/{id}(id=${student.studentId})}" class="btn-view">View</a>
+                            <a th:href="@{'/admin/students/edit/' + ${student.studentId}}">
+    Edit Room
+</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

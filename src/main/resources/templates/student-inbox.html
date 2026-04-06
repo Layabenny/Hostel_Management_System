@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Inbox</title>
+</head>
+
+<body style="background:#0F172A; color:white; font-family:Segoe UI; padding:20px;">
+
+<h2>📥 Inbox Messages</h2>
+
+<div th:if="${messages == null or #lists.isEmpty(messages)}">
+    <p>No messages available</p>
+</div>
+
+<div th:each="m : ${messages}"
+     style="background:#1E293B; padding:15px; margin-bottom:10px; border-radius:10px;">
+
+    <p th:text="${m.message}"></p>
+
+    <small th:text="${#temporals.format(m.createdAt, 'dd-MM HH:mm')}"></small>
+
+</div>
+
+</body>
+</html>

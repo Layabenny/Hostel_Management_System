@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Payments - Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #0F172A;
+            color: #ffffff;
+        }
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .user-info { display: flex; align-items: center; gap: 1rem; }
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: #22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .logout-btn:hover { background: #22C55E; color: white; }
+
+        .container { padding: 2rem; max-width: 1200px; margin: auto; }
+        .student-info { background: #1E293B; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem; }
+        .student-info h2 { margin-bottom: 0.5rem; }
+        .student-info p { margin: 0.2rem 0; color: #CBD5F5; }
+
+        table {
+            width: 100%;
+            background: #1E293B;
+            border-radius: 10px;
+            overflow: hidden;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+        th { background: #22C55E; color: white; }
+        tr:hover { background: #334155; }
+
+        .amount { font-weight: bold; color: #22C55E; }
+        .status-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        .status-paid { background: #d4edda; color: #155724; }
+        .status-unpaid { background: #f8d7da; color: #721c24; }
+
+        .btn-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            background: #22C55E;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .btn-back:hover { background: #155724; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Admin Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Admin</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <a href="/admin/payments" class="btn-back">← Back to Payments</a>
+
+        <div class="student-info">
+            <h2 th:text="${student.fname + ' ' + student.lname}">Student Name</h2>
+            <p><strong>ID:</strong> <span th:text="${student.studentId}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+            <p><strong>Mobile:</strong> <span th:text="${student.mobNo}"></span></p>
+            <p><strong>Department:</strong> <span th:text="${student.dept}"></span></p>
+            <p><strong>Year:</strong> <span th:text="${student.yearOfStudy}"></span></p>
+            <p><strong>Room:</strong> <span th:text="${student.room != null ? student.room.roomNumber : 'N/A'}"></span></p>
+        </div>
+
+        <h3>Payment History</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="payment : ${payments}">
+                    <td th:text="${payment.paymentId}">1</td>
+                    <td class="amount" th:text="'₹' + ${#numbers.formatDecimal(payment.amount, 0, 2)}">₹0.00</td>
+                    <td th:text="${payment.paymentDate}">2024-01-01</td>
+                    <td th:text="${payment.paymentType}">Hostel Fee</td>
+                    <td>
+                        <span class="status-badge" 
+                              th:classappend="${payment.status == 'PAID'} ? ' status-paid' : ' status-unpaid'"
+                              th:text="${payment.status}">PAID</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+      body {
+    background: linear-gradient(
+        rgba(15, 23, 42, 0.55),
+        rgba(15, 23, 42, 0.55)
+    ), url("/ChatGPT Image Mar 13, 2026, 07_48_13 PM.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+        
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-links a {
+            color:#22C55E;
+            text-decoration: none;
+            margin-left: 2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .btn-primary {
+            background:#22C55E;
+            color:white;
+        }
+       
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 4rem 2rem;
+            background:#0F172A;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            background-color:#1F2937;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+         @keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+      .feature-card h3 {
+            margin: 1rem 0;
+            color:#22C55E;
+        }
+        
+        .feature-card p {
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">AllocX</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </div>
+    
+    <div class="hero">
+        <h1>Welcome to AllocX</h1>
+        <p>Manage your hostel efficiently with our hostel and room allocation system</p>
+        <div class="cta-buttons">
+            <a href="/register" class="btn btn-primary">Get Started</a>
+            <a href="/login" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+    
+    <div class="features">
+        <div class="feature-card">
+            <div style="font-size: 3rem;">👥</div>
+            <h3>Student Management</h3>
+            <p>Easily manage student records, room allocations, and attendance</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 3rem;">🏠</div>
+            <h3>Room Management</h3>
+            <p>Track room occupancy, furniture, and maintenance requests</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 3rem;">💰</div>
+            <h3>Fee Management</h3>
+            <p>Handle payments, dues, and generate receipts automatically</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 3rem;">👋</div>
+            <h3>Visitor Management</h3>
+            <p>Track visitor entries and exits with timestamp</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 3rem;">🍽️</div>
+            <h3>Mess Management</h3>
+            <p>Manage mess allocation and meal preferences</p>
+        </div>
+        <div class="feature-card">
+            <div style="font-size: 3rem;">🪑</div>
+            <h3>Furniture Tracking</h3>
+            <p>Keep track of furniture in each room</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Complaints</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #0F172A;
+        }
+
+        .navbar {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 10px 0 20px;
+            padding: 0.7rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .form-box {
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        .btn-submit {
+            margin-top: 10px;
+            padding: 0.6rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #22C55E;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .open {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div>🏠 Hostel Management</div>
+</div>
+
+<div class="container">
+
+    <h1>My Complaints</h1>
+
+    <a href="/student/dashboard" class="back-btn">← Back</a>
+
+    <!-- ✅ Complaint Form -->
+    <div class="form-box">
+        <form action="/student/complaints/save" method="post">
+            <textarea name="message" placeholder="Write your complaint..." required></textarea>
+            <button type="submit" class="btn-submit">Submit Complaint</button>
+        </form>
+    </div>
+
+    <!-- ✅ Complaint Table -->
+    <table>
+        <thead>
+        <tr>
+            <th>Message</th>
+            <th>Admin Reply</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="c : ${complaints}">
+
+            <!-- Message -->
+            <td th:text="${c.message}"></td>
+
+            <!-- Admin Reply -->
+            <td>
+                <span th:if="${c.adminReply != null}"
+                      th:text="${c.adminReply}"></span>
+
+                <span th:if="${c.adminReply == null}">Pending</span>
+            </td>
+
+            <!-- Status -->
+            <td>
+                <span class="badge"
+                      th:classappend="${c.status == 'OPEN'} ? 'open' : 'resolved'"
+                      th:text="${c.status}">
+                </span>
+            </td>
+
+            <!-- Date -->
+            <td th:text="${#temporals.format(c.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
+
+        </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

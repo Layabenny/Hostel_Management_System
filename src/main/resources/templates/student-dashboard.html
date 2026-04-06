@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Hostel Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background:#0F172A;
+            padding-top:120px;
+        }
+         .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: white;
+    z-index: 1000;
+}
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-links a {
+            color:#22C55E;
+            text-decoration: none;
+            margin-left: 2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+       
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color:  #22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .logout-btn:hover{
+        background:  #22C55E;
+        color:white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+           
+        }
+        
+        .welcome-card {
+            background:#334155;
+            color:#CBD5F5;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 2rem;
+            border:1px solid rgba(255,255,255,0.08);
+            
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-item {
+            padding: 1rem;
+            background:white;
+            border-radius: 10px;
+            background:#3A485F;
+        }
+        
+        .info-label {
+            color:#D1DAE6;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: #334155;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-top: 2rem;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+        
+        .card h3 {
+            color: #CBD5F5;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .list-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color:orange;
+        }
+        
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .btn {
+            background: #22C55E;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .action-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-link {
+            background: #22C55E;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .action-link:hover {
+            background:  #059212;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">AllocX- Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+        <div th:if="${successMessage}" 
+     style="
+        background: linear-gradient(135deg, #22C55E, #16A34A);
+        color: white;
+        padding: 12px 18px;
+        border-radius: 10px;
+        margin: 15px auto;
+        max-width: 1200px;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+     ">
+    ✅ <span th:text="${successMessage}"></span>
+</div>
+    </div>
+    
+    <div class="container">
+        <div class="welcome-card" th:if="${student}">
+            <h2>Welcome, <span th:text="${student.fullName}">Student Name</span>! 👋</h2>
+            
+            <div class="student-info">
+                <div class="info-item">
+                    <div class="info-label">Student ID</div>
+                    <div class="info-value" th:text="${student.studentId}">STU001</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Department</div>
+                    <div class="info-value" th:text="${student.dept}">Computer Science</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Year</div>
+                    <div class="info-value" th:text="${student.yearOfStudy}">2nd Year</div>
+                </div>
+                <div class="info-item" th:if="${student.room != null}">
+                    <div class="info-label">Room Number</div>
+                    <div class="info-value" th:text="${student.room.roomNumber}">A101</div>
+                </div>
+                <div class="info-item" th:if="${student.mess != null}">
+                    <div class="info-label">Mess</div>
+                    <div class="info-value" th:text="${student.mess.messName}">Main Mess</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-links">
+            <a href="/student/visitors" class="action-link">👋 View Visitors</a>
+            <a href="/student/payments" class="action-link">💰 View Payments</a>
+            <a href="/student/furniture" class="action-link">🪑 Room Furniture</a>
+            <a href="/student/mess" class="action-link">🍽️ Mess Info</a>
+            <a href="/student/profile" class="action-link">👤 My Profile</a>
+            
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Recent Visitors -->
+            <div class="card">
+                <h3>👋 Recent Visitors</h3>
+                <div th:each="visitor : ${recentVisitors}" class="list-item">
+                    <div>
+                        <strong th:text="${visitor.visitorName}">John Doe</strong><br>
+                        <small th:text="${visitor.visitDate}">2024-01-15</small>
+                    </div>
+                    <span class="badge" th:classappend="${visitor.outTime == null ? 'badge-pending' : 'badge-success'}"
+                          th:text="${visitor.outTime == null ? 'In Hostel' : 'Checked Out'}">In Hostel</span>
+                </div>
+                <a href="/student/visitors" class="btn btn-small">View All Visitors</a>
+            </div>
+            
+            <!-- Recent Payments -->
+            <div class="card">
+                <h3>💰 Recent Payments</h3>
+                <div th:each="payment : ${recentPayments}" class="list-item">
+                    <div>
+                        <strong th:text="${payment.paymentType}">Hostel Fee</strong><br>
+                        <small th:text="${payment.paymentDate}">2024-01-15</small>
+                    </div>
+                    <span><strong th:text="'₹' + ${payment.amount}">₹5000</strong></span>
+                </div>
+                <a href="/student/payments" class="btn btn-small">View All Payments</a>
+            </div>
+       <!-- Add this to the dashboard where you want payment summary -->
+<div class="card">
+    <h3>💰 Payment Summary</h3>
+    <div style="text-align: center; padding: 1rem;">
+        <div style="font-size: 2rem; color: #48c6ef;" th:text="'₹' + ${#numbers.formatDecimal(totalPaid, 0, 2)}">₹15,000</div>
+        <div style="color: #666;">Total Paid</div>
+        <div style="margin-top: 1rem;">
+            <span style="background: #e8f5e9; padding: 0.5rem 1rem; border-radius: 20px; color: #28a745;">
+                <span th:text="${recentPayments != null ? recentPayments.size() : 0}">3</span> Payments
+            </span>
+        </div>
+    </div>
+    <a href="/student/payments" class="btn" style="display: block; text-align: center; margin-top: 1rem;">View All Payments</a>
+</div>     
+            <!-- Room Furniture -->
+            <div class="card" th:if="${furniture != null}">
+                <h3>🪑 Room Furniture</h3>
+                <div th:each="item : ${furniture}" class="list-item">
+                    <span th:text="${item.furnitureType}">Bed</span>
+                    <span th:text="${item.quantity + ' pcs'}">1 pcs</span>
+                </div>
+                <a href="/student/furniture" class="btn btn-small">View Details</a>
+            </div>
+            
+            <div class="card">
+    <h3>📝 Complaints</h3>
+
+    <p style="color:orange;">Raise and view complaints</p>
+
+    <a href="/student/complaints" class="btn">Go</a>
+
+    <!-- 🔔 Small notification inside card -->
+    <div th:if="${unreadCount != null and unreadCount > 0}" 
+         style="margin-top:10px; color:#ff4d4d;">
+        🔔 You have <span th:text="${unreadCount}"></span> new reply/replies
+    </div>
+</div>
+
+<!-- Duty Leave Inbox -->
+<div class="card">
+    <h3>📩 Duty Leave</h3>
+
+    <p style="color:#CBD5F5; margin-bottom:10px;">
+        Raise and track your duty leave requests
+    </p>
+
+    <a href="/student/dutyleave" class="action-link" style="display:inline-block; margin-bottom:15px;">
+        📩 Apply Duty Leave
+    </a>
+
+    <!-- <div th:if="${leaves == null or #lists.isEmpty(leaves)}">
+        <p style="color:#CBD5F5;">No duty leave requests found.</p>
+    </div> 
+
+    <div th:each="leave : ${leaves}" class="list-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+
+        <p><strong>Reason:</strong> <span th:text="${leave.reason}"></span></p>
+
+        <p><strong>Status:</strong>
+            <span class="badge"
+                  th:classappend="${leave.status == 'APPROVED' ? 'badge-success' : 'badge-pending'}"
+                  th:text="${leave.status}">
+            </span>
+        </p>
+
+        <div th:if="${leave.fileName != null}">
+            <a class="btn btn-small"
+               th:href="@{'/uploads/' + ${leave.fileName}}">
+                📄 View File
+            </a>
+        </div>-->
+
+    </div>
+    
+    <!-- Inbox -->
+<div class="card">
+    <h3>📥 Inbox</h3>
+
+    <div th:if="${inboxMessages == null or #lists.isEmpty(inboxMessages)}">
+        <p style="color:#CBD5F5;">No messages found</p>
+    </div>
+
+    <div th:each="msg : ${inboxMessages}" class="list-item" 
+         style="flex-direction:column; align-items:flex-start; gap:6px;">
+
+        <p th:text="${msg.message}">Message content</p>
+
+        <small style="color:gray;" 
+               th:text="${#temporals.format(msg.createdAt, 'dd-MM-yyyy HH:mm')}">
+            01-01-2024
+        </small>
+
+    </div>
+</div>
+</div>
+        </div>
+    </div>
+</body>
+</html>

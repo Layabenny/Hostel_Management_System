@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Details - Admin</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+background:#0F172A;
+}
+
+.navbar{
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid rgba(255,255,255,0.2);
+color:white;
+padding:1rem 2rem;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:1.5rem;
+font-weight:bold;
+}
+
+.logout-btn{
+background:rgba(255,255,255,0.2);
+color:#22C55E;
+border:none;
+padding:0.5rem 1rem;
+border-radius:5px;
+text-decoration:none;
+}
+
+.logout-btn:hover{
+background:#22C55E;
+color:white;
+}
+
+.container{
+display:flex;
+min-height:calc(100vh - 70px);
+}
+
+.sidebar{
+width:260px;
+background:white;
+box-shadow:2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-menu{
+list-style:none;
+padding:2rem 0;
+}
+
+.sidebar-menu li{
+padding:1rem 2rem;
+border-left:4px solid transparent;
+}
+
+.sidebar-menu li:hover,
+.sidebar-menu li.active{
+background:#f0f0f0;
+border-left-color:#22C55E;
+}
+
+.sidebar-menu a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+.main-content{
+flex:1;
+padding:2rem;
+}
+
+.header{
+margin-bottom:2rem;
+color:white;
+}
+
+.student-card{
+background:white;
+border-radius:12px;
+padding:2rem;
+max-width:600px;
+box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+.student-row{
+
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    padding: 0.8rem 0;
+    border-bottom:1px solid #eee;
+}
+
+  .student-label{
+       font-weight:600;
+       color:#555;
+}
+
+.student-value{
+color:#333;
+}
+
+.back-btn{
+display:inline-block;
+margin-top:1.5rem;
+background:#22C55E;
+color:white;
+padding:0.6rem 1.5rem;
+border-radius:5px;
+text-decoration:none;
+}
+
+.back-btn:hover{
+background:#15803d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="logo">🏠 Hostel Management - Admin Panel</div>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+<ul class="sidebar-menu">
+<li><a href="/admin/dashboard">📊 Dashboard</a></li>
+<li><a href="/admin/hostels">🏢 Hostels</a></li>
+<li><a href="/admin/rooms">🛏️ Rooms</a></li>
+<li class="active"><a href="/admin/students">👥 Students</a></li>
+<li><a href="/admin/messes">🍽️ Mess</a></li>
+<li><a href="/admin/furniture">🪑 Furniture</a></li>
+<li><a href="/admin/visitors">👋 Visitors</a></li>
+<li><a href="/admin/payments">💰 Payments</a></li>
+</ul>
+</div>
+
+<div class="main-content">
+
+<div class="header">
+<h1>Student Details</h1>
+</div>
+
+<div class="student-card">
+
+<div class="student-row">
+<span class="student-label">Student ID</span>
+<span class="student-value" th:text="${student.studentId}">STU001</span>
+</div>
+
+<div class="student-row">
+<span class="student-label">Name</span>
+<span class="student-value" th:text="${student.fullName}">John Doe</span>
+</div>
+
+<div class="student-row">
+<span class="student-label">Email</span>
+<span class="student-value" th:text="${student.email}">john@email.com</span>
+</div>
+
+<div class="student-row">
+<span class="student-label">Mobile</span>
+<span class="student-value" th:text="${student.mobNo}">9876543210</span>
+</div>
+
+<div class="student-row">
+<span class="student-label">Department</span>
+<span class="student-value" th:text="${student.dept}">CSE</span>
+</div>
+
+<div class="student-row">
+<span class="student-label">Year</span>
+<span class="student-value" th:text="${student.yearOfStudy}">2</span>
+</div>
+
+<div class="student-row">
+<span class="student-label">Room</span>
+<span class="student-value" th:text="${student.room?.roomNumber}">A101</span>
+</div>
+
+<a href="/admin/students" class="back-btn">⬅ Back to Students</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

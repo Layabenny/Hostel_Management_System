@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Furniture - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+      body {
+            background:#0F172A;
+          
+        }
+        
+        .navbar {
+              background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+            
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+           color:#22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+            .logout-btn:hover{
+        background:  #22C55E;
+        color:white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+         
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+            color:white;
+        }
+        
+        .room-info {
+             background: #334155;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border:1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            color:white;
+            margin-bottom: 2rem;
+        }
+        
+        .furniture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .furniture-card {
+            color: #22C55E;
+            background: #334155;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border:1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .furniture-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .furniture-type {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .furniture-quantity {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        
+        .furniture-status {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 0.7rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>My Room Furniture</h1>
+        </div>
+          <!-- Back Button -->
+        <button onclick="goBack()" class="back-btn">← Back</button>
+        
+        <div class="room-info" th:if="${student != null && student.room != null}">
+            <h3>Room: <span th:text="${student.room.roomNumber}">A101</span></h3>
+            <p>Hostel: <span th:text="${student.room.hostel.hostelName}">Boys Hostel</span></p>
+        </div>
+        
+        <div class="furniture-grid">
+    <div class="furniture-card" th:each="item : ${furniture}">
+
+        <!-- ICON -->
+        <div class="furniture-icon">
+            <span th:switch="${item.furnitureType}">
+                <span th:case="'Bed'">🛏️</span>
+                <span th:case="'Chair'">🪑</span>
+                <span th:case="'Table'">🪟</span>
+                <span th:case="*">🧱</span>
+            </span>
+        </div>
+
+        <!-- TYPE -->
+        <div class="furniture-type" th:text="${item.furnitureType}">Bed</div>
+
+        <!-- QUANTITY -->
+        <div class="furniture-quantity"
+             th:text="${item.quantity + ' piece(s)'}">
+        </div>
+
+        <!-- STATUS -->
+        <span class="furniture-status"
+              th:text="${item.status}"
+              th:style="${item.status == 'GOOD'} ? 'background:#d4edda; color:#155724;' : 'background:#f8d7da; color:#721c24;'">
+        </span>
+
+    </div>
+</div>
+    </div>
+    
+    <!-- Back Button Script -->
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

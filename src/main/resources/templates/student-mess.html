@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Information - Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+           background:#0F172A;
+        }
+        
+        .navbar {
+             background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+            
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: #22C55E;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+          .logout-btn:hover{
+        background:  #22C55E;
+        color:white;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+            color:white;
+        }
+        
+        .mess-card {
+             background-color:#1F2937;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            text-align: center;
+             border: 2px solid grey;
+        }
+        
+        .mess-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .mess-name {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .mess-hostel {
+            color: grey;
+            margin-bottom: 2rem;
+        }
+        
+        .mess-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .detail-item {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .detail-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color:  #22C55E;
+        }
+        
+        .timing {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: #e3f2fd;
+            border-radius: 10px;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 0.7rem 1.2rem;
+            background: #22C55E;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">🏠 Hostel Management - Student Panel</div>
+        <div class="user-info">
+            <span>Welcome, <span th:text="${userName}">Student</span></span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>My Mess Information</h1>
+        </div>
+        
+        <!-- Back Button -->
+        <button onclick="goBack()" class="back-btn">← Back</button>
+        
+        <div class="mess-card" th:if="${mess != null}">
+            <div class="mess-icon">🍽️</div>
+            <div class="mess-name" th:text="${mess.messName}">Main Mess</div>
+            <div class="mess-hostel" th:text="${mess.hostel?.hostelName}">Boys Hostel</div>
+            
+            <div class="mess-details">
+                <div class="detail-item">
+                    <div class="detail-label">Total Students</div>
+                    <div class="detail-value" th:text="${mess.students?.size() ?: 0}">50</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Monthly Fee</div>
+                    <div class="detail-value">₹2500</div>
+                </div>
+            </div>
+            
+            <div class="timing">
+                <h3>Meal Timings</h3>
+                <p>Breakfast: 7:30 AM - 9:00 AM</p>
+                <p>Lunch: 12:00 PM - 2:00 PM</p>
+                <p>Dinner: 7:00 PM - 9:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="mess-card" th:if="${mess == null}">
+            <h3>No mess assigned yet</h3>
+            <p>Please contact the admin for mess allocation.</p>
+        </div>
+    </div>
+    
+    <!-- Back Button Script -->
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+    
+</body>
+</html>
